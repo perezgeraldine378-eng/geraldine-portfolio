@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Portfolio</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: #343139;
+
+            /* DESIGNED BACKGROUND */
+            background:
+                radial-gradient(circle at 10% 15%, #d9c7e5 0, #d9c7e5 90px, transparent 91px),
+                radial-gradient(circle at 90% 80%, #e5d9ec 0, #e5d9ec 130px, transparent 131px),
+                linear-gradient(135deg, #f8f5f9, #e9dfed);
+            min-height: 100vh;
+            padding: 35px 0;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+
+        /* BACKGROUND DECORATIONS */
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 430px;
+            height: 180px;
+            background: #d7c2e1;
+            opacity: 0.45;
+            top: -70px;
+            right: -120px;
+            transform: rotate(-18deg);
+            border-radius: 100px;
+            z-index: -1;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 350px;
+            height: 150px;
+            background: #cbb2d8;
+            opacity: 0.35;
+            bottom: -55px;
+            left: -100px;
+            transform: rotate(15deg);
+            border-radius: 100px;
+            z-index: -1;
+        }
+
+
+        /* MAIN CARD */
+
+        .portfolio {
+            width: 950px;
+            min-height: 680px;
+            margin: auto;
+
+            display: flex;
+
+            background: rgba(255, 255, 255, 0.96);
+
+            border-radius: 24px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 25px 60px rgba(70, 52, 80, 0.20),
+                0 4px 12px rgba(70, 52, 80, 0.08);
+
+            border: 1px solid rgba(255, 255, 255, 0.9);
+        }
+
+
+        /* LEFT PANEL */
+
+        .left {
+            width: 35%;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #76538b,
+                    #624373
+                );
+
+            text-align: center;
+
+            padding: 55px 25px;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+
+        /* DECORATIVE BACKGROUND ON LEFT */
+
+        .left::before {
+            content: "";
+            position: absolute;
+
+            width: 300px;
+            height: 300px;
+
+            background: #a887b9;
+
+            opacity: 0.25;
+
+            border-radius: 50%;
+
+            top: -160px;
+            left: -120px;
+        }
+
+
+        .left::after {
+            content: "";
+
+            position: absolute;
+
+            width: 260px;
+            height: 120px;
+
+            background: #bda5c9;
+
+            opacity: 0.18;
+
+            bottom: 20px;
+            right: -120px;
+
+            transform: rotate(-25deg);
+
+            border-radius: 100px;
+        }
+
+
+        .profile {
+            position: relative;
+            z-index: 2;
+        }
+
+
+        /* PROFILE PHOTO */
+
+        .profile img {
+            width: 175px;
+            height: 175px;
+
+            object-fit: cover;
+
+            border-radius: 50%;
+
+            border: 7px solid white;
+
+            box-shadow:
+                0 10px 25px rgba(30, 20, 40, 0.35);
+        }
+
+
+        .profile h1 {
+            color: white;
+
+            font-size: 29px;
+
+            margin: 25px 0 8px;
+        }
+
+
+        .profile p {
+            color: #eee6f2;
+
+            font-size: 15px;
+
+            line-height: 1.5;
+        }
+
+
+        .tag {
+            display: inline-block;
+
+            margin-top: 18px;
+
+            padding: 10px 22px;
+
+            border-radius: 20px;
+
+            background: #ffffff;
+
+            color: #68477a;
+
+            font-weight: bold;
+
+            font-size: 14px;
+
+            box-shadow: 0 5px 15px rgba(40, 25, 50, 0.18);
+        }
+
+
+        /* RIGHT SIDE */
+
+        .right {
+            width: 65%;
+
+            padding: 40px 45px;
+
+            position: relative;
+
+            background: #ffffff;
+        }
+
+
+        /* TOP DECORATION */
+
+        .right::before {
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            right: 0;
+
+            width: 180px;
+            height: 8px;
+
+            background: #806095;
+
+            border-radius: 0 0 0 20px;
+        }
+
+
+        .right::after {
+            content: "";
+
+            position: absolute;
+
+            top: 25px;
+            right: 30px;
+
+            width: 55px;
+            height: 55px;
+
+            border: 2px solid #e0d3e6;
+
+            border-radius: 50%;
+        }
+
+
+        /* HEADER */
+
+        .mini-title {
+            color: #8d8492;
+
+            font-size: 12px;
+
+            letter-spacing: 3px;
+
+            text-transform: uppercase;
+        }
+
+
+        .hello {
+            color: #68477a;
+
+            font-size: 52px;
+
+            margin: 18px 0 4px;
+        }
+
+
+        .subtitle {
+            color: #77717b;
+
+            font-size: 17px;
+
+            margin-top: 5px;
+
+            margin-bottom: 28px;
+        }
+
+
+        /* SECTION */
+
+        .section {
+            margin-top: 23px;
+        }
+
+
+        .section h2 {
+            color: #4c4650;
+
+            font-size: 19px;
+
+            margin-bottom: 10px;
+
+            position: relative;
+
+            padding-left: 15px;
+        }
+
+
+        .section h2::before {
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            top: 1px;
+
+            width: 5px;
+            height: 20px;
+
+            background: #806095;
+
+            border-radius: 5px;
+        }
+
+
+        .section p {
+            line-height: 1.6;
+
+            font-size: 14px;
+
+            color: #55515a;
+        }
+
+
+        /* SKILLS */
+
+        .skills {
+            display: flex;
+
+            gap: 9px;
+
+            flex-wrap: wrap;
+        }
+
+
+        .skill {
+            background: #f3edf6;
+
+            color: #674879;
+
+            padding: 9px 14px;
+
+            border-radius: 8px;
+
+            font-size: 13px;
+
+            border: 1px solid #e3d8e8;
+
+            box-shadow: 0 3px 8px rgba(80, 60, 90, 0.05);
+        }
+
+
+        /* HOBBIES */
+
+        .hobbies {
+            display: flex;
+
+            gap: 10px;
+
+            flex-wrap: wrap;
+        }
+
+
+        .hobby {
+            background: #fafafa;
+
+            border: 1px solid #ded9e1;
+
+            padding: 9px 14px;
+
+            border-radius: 8px;
+
+            font-size: 13px;
+
+            box-shadow: 0 3px 8px rgba(80, 60, 90, 0.05);
+        }
+
+
+        /* SCHOOL CARD */
+
+        .info {
+            background: linear-gradient(
+                120deg,
+                #f6f1f8,
+                #fbfafc
+            );
+
+            padding: 13px 18px;
+
+            border-left: 5px solid #806095;
+
+            border-radius: 9px;
+
+            box-shadow: 0 5px 15px rgba(70, 50, 80, 0.06);
+        }
+
+
+        .info p {
+            margin: 6px 0;
+        }
+
+
+        /* CONTACT CARD */
+
+        .contact {
+            background: linear-gradient(
+                120deg,
+                #f5eff7,
+                #ffffff
+            );
+
+            padding: 13px 18px;
+
+            border-radius: 9px;
+
+            border: 1px solid #e4dce7;
+
+            box-shadow: 0 5px 15px rgba(70, 50, 80, 0.06);
+        }
+
+
+        .contact p {
+            margin: 7px 0;
+        }
+
+
+        .contact b {
+            color: #68477a;
+        }
+
+
+        /* RESPONSIVE */
+
+        @media (max-width: 950px) {
+
+            .portfolio {
+                width: 92%;
+            }
+
+        }
+
+
+        @media (max-width: 700px) {
+
+            .portfolio {
+                flex-direction: column;
+            }
+
+            .left,
+            .right {
+                width: 100%;
+            }
+
+            .right {
+                padding: 30px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="portfolio">
+
+
+        <!-- LEFT SIDE -->
+
+        <div class="left">
+
+            <div class="profile">
+
+                <img src="profile.jpg" alt="My Portfolio Picture">
+
+                <h1>Geraldine Perez</h1>
+
+                <p>
+                    Student | Web Developer | Designer
+                </p>
+
+                <div class="tag">
+                    BSIT Student
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+
+        <div class="right">
+
+            <span class="mini-title">
+                My Portfolio
+            </span>
+
+
+            <h1 class="hello">
+                Hello!
+            </h1>
+
+
+            <p class="subtitle">
+                Here's a little about me.
+            </p>
+
+
+            <div class="section">
+
+                <h2>About Me</h2>
+
+                <p>
+                    I am Geraldine Perez, an 18-year-old BSIT student
+                    from Pamantasan ng Cabuyao. I am a creative and
+                    motivated learner who enjoys exploring technology
+                    while developing my skills and knowledge.
+                </p>
+
+            </div>
+
+
+            <div class="section">
+
+                <h2>Skills</h2>
+
+                <div class="skills">
+
+                    <div class="skill">Communication</div>
+
+                    <div class="skill">Creativity</div>
+
+                    <div class="skill">Basic HTML</div>
+
+                    <div class="skill">Basic CSS</div>
+
+                    <div class="skill">Problem Solving</div>
+
+                </div>
+
+            </div>
+
+
+            <div class="section">
+
+                <h2>Hobbies</h2>
+
+                <div class="hobbies">
+
+                    <div class="hobby">📚 Reading</div>
+
+                    <div class="hobby">🎤 Singing</div>
+
+                    <div class="hobby">🎸 Playing Guitar</div>
+
+                    <div class="hobby">🎨 Drawing</div>
+
+                </div>
+
+            </div>
+
+
+            <div class="section">
+
+                <h2>School & Program</h2>
+
+                <div class="info">
+
+                    <p>
+                        <b>School:</b> Pamantasan ng Cabuyao
+                    </p>
+
+                    <p>
+                        <b>Program:</b>
+                        Bachelor of Science in Information Technology (BSIT)
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="section">
+
+                <h2>Contact Information</h2>
+
+                <div class="contact">
+
+                    <p>
+                        <b>Email:</b> bloey8593@gmail.com
+                    </p>
+
+                    <p>
+                        <b>Facebook:</b> Geraldine Perez
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+</body>
+
+</html>
